@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK Industries | Cursos Digitais</title>
+    <style>
+        /* --- Configurações Reset e Cores --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --cor-fundo: #0a0a0a;
+            --cor-card: #121212;
+            --cor-primaria: #00ff66;
+            --cor-primaria-hover: #00cc52;
+            --cor-texto: #ffffff;
+            --cor-texto-secundario: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            overflow-x: hidden;
+        }
+
+        /* --- Animações Fluidas --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+        }
+
+        .animar {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        /* --- Cabeçalho (Navbar) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--cor-texto);
+        }
+
+        .logo span.simbolo {
+            color: var(--cor-primaria);
+            font-weight: bold;
+        }
+
+        nav a {
+            color: var(--cor-texto-secundario);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--cor-primaria);
+        }
+
+        /* --- Seção Hero (Principal) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+            background: radial-gradient(circle at center, #00ff6605 0%, #0a0a0a 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .hero h1 span {
+            color: var(--cor-primaria);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--cor-texto-secundario);
+            max-width: 600px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .btn-principal {
+            background-color: var(--cor-primaria);
+            color: #000000;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            animation: fadeIn 1.2s ease forwards, pulse 2s infinite;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--cor-primaria-hover);
+            transform: translateY(-3px);
+        }
+
+        /* --- Seção Cursos (Produtos) --- */
+        .cursos {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .cursos h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .cursos h2 span {
+            color: var(--cor-primaria);
+        }
+
+        .grid-cursos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--cor-card);
+            border: 1px solid #1a1a1a;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cor-primaria);
+            box-shadow: 0 10px 30px rgba(0, 255, 102, 0.05);
+        }
+
+        .card-tag {
+            color: var(--cor-primaria);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--cor-texto-secundario);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-card {
+            color: var(--cor-primaria);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.2s;
+        }
+
+        .card:hover .btn-card {
+            gap: 10px;
+        }
+
+        /* --- Seção de Contato / Inscrição --- */
+        .contato {
+            padding: 100px 8%;
+            background-color: var(--cor-card);
+            border-top: 1px solid #1a1a1a;
+            text-align: center;
+        }
+
+        .contato h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contato p {
+            color: var(--cor-texto-secundario);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .btn-contato {
+            display: inline-block;
+            background-color: var(--cor-primaria);
+            color: black;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contato:hover {
+            background-color: var(--cor-primaria-hover);
+            transform: scale(1.05);
+        }
+
+        /* --- Rodapé --- */
+        footer {
+            padding: 40px 8%;
+            border-top: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--cor-texto-secundario);
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { padding: 20px 5%; }
+            nav { display: none; }
+            footer { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+          DK <span class="simbolo">{...}</span> Industries
+        </div>
+        <nav>
+            <a href="#cursos">Cursos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="animar">Domine o Mercado com <span>Programação</span> e <span>Design</span></h1>
+        <p class="animar">Aprenda a criar códigos eficientes e marcas memoráveis do absoluto zero com os treinamentos práticos da DK Industries.</p>
+        <a href="#cursos" class="btn-principal">Quero Começar Agora</a>
+    </section>
+
+    <section id="cursos" class="cursos">
+        <h2>Nossos <span>Treinamentos</span></h2>
+        <div class="grid-cursos">
+            
+            <div class="card">
+                <span class="card-tag">Code</span>
+                <h3>Programação Full Stack</h3>
+                <p>Aprenda a construir aplicações web completas, do banco de dados ao front-end, utilizando as tecnologias mais requisitadas do mercado.</p>
+                <a href="https://wa.me/5519981188924?text=Ol%C3%A1!%20Gostaria de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20curso%20de%20Programa%C3%A7%C3%A3o%20Full%20Stack." target="_blank" class="btn-card">Garantir Vaga &rarr;</a>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">Design</span>
+                <h3>Branding & Design de Marcas</h3>
+                <p>Crie identidades visuais impactantes e profissionais. Entenda desde o conceito, psicologia das cores, até a entrega final para grandes marcas.</p>
+                <a href="https://wa.me/5519981188924?text=Ol%C3%A1!%20Gostaria de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20o%20curso%20de%20Design%20de%20Marcas." target="_blank" class="btn-card">Garantir Vaga &rarr;</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="contato">
+        <h2>Pronto para <span>Transformar</span> sua Carreira?</h2>
+        <p>Clique no botão abaixo para conversar conosco diretamente no WhatsApp e tirar suas dúvidas.</p>
+        
+        <a href="https://wa.me/5519981188924?text=Ol%C3%A1!%20Acessei%20a%20landing%20page%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos." target="_blank" class="btn-contato">Contato Imediato</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DK Industries. Todos os direitos reservados.</p>
+        <p>Contato oficial: suporte@dkindustries.com</p>
+    </footer>
+
+</body>
+</html>
